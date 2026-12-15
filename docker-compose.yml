@@ -1,0 +1,66 @@
+# services:
+#   frontend:
+#     build:
+#       context: ./frontend
+#       dockerfile: Dockerfile
+
+#     container_name: expense-tracker-frontend
+
+#     ports:
+#       - "3000:5173"
+
+#     environment:
+#       VITE_API_URL: http://localhost:5001/api
+
+#     depends_on:
+#       - backend
+
+#     restart: unless-stopped
+
+#   backend:
+#     build:
+#       context: ./backend
+#       dockerfile: Dockerfile
+
+#     container_name: expense-tracker-backend
+
+#     ports:
+#       - "5001:5001"
+
+#     env_file:
+#       - ./backend/.env
+
+#     restart: unless-stopped
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: http://localhost:5001/api
+
+    container_name: expense-tracker-frontend
+
+    ports:
+      - "5173:80"
+
+    depends_on:
+      - backend
+
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+
+    container_name: expense-tracker-backend
+
+    ports:
+      - "5001:5001"
+
+    env_file:
+      - ./backend/.env
+
+    restart: unless-stopped
